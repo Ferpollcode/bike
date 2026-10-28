@@ -1,0 +1,1337 @@
+{
+  "consultado": "2026-10-28T00:59:02.141Z",
+  "updated_at": "2026-10-27T22:04:49.737+00:00",
+  "products": [
+    {
+      "code": "ACC001",
+      "description": "BOLSO BAJO ASIENTO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC002",
+      "description": "BOLSO IMPERMEABLE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC003",
+      "description": "CORNETAS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC004",
+      "description": "CUBREVAINA ABROJO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC005",
+      "description": "CUBRE RAYO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC007",
+      "description": "GANCHO BICI C/TACOyTORN",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC008",
+      "description": "GUARDABARRO DELANTERO  AWA",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC009",
+      "description": "GUARDABARRO PLASTICO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC010",
+      "description": "PORTA CELULAR",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC011",
+      "description": "PORTA CELULAR ROSWHEEL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC012",
+      "description": "PROTECTOR PALANCA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC013",
+      "description": "RODILLERA Y CODERA",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC014",
+      "description": "TIMBRE BICI",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE001",
+      "description": "ACEITE MINERAL ROJO 500ML",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE002",
+      "description": "ACEITE MOLECULAR",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE003",
+      "description": "ACEITE TALLER LUBE 450cm3",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE004",
+      "description": "ACEITE TF3  AEROSOL 250",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE005",
+      "description": "ACEITE TF3 AEROSOL 440",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE006",
+      "description": "ACEITE TF3 GOTERO 110CC",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE007",
+      "description": "ACEITE LUBE 60",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE008",
+      "description": "GRASA 25Ogr",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE009",
+      "description": "GRASA LITIO AEROSOL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE010",
+      "description": "GRASA MOTOREX 400GRS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE011",
+      "description": "GRASA 100gr",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE012",
+      "description": "LIQUIDO DE FRENO 5.1 60ML",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACE013",
+      "description": "SHINE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ALI001",
+      "description": "GEL ACROSS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ALI002",
+      "description": "GEL ACROSS CAF",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ALI003",
+      "description": "MEMBRILLO CAJAX24",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI001",
+      "description": "ASIENTO ANCHO",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI002",
+      "description": "ASIENTO AS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI003",
+      "description": "ASIENTO AWA PRO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI004",
+      "description": "ASIENTO PARRILLA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI005",
+      "description": "ASIENTO SARS PRO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI006",
+      "description": "ASIENTO SARS PROSTATICO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI007",
+      "description": "ASIENTO SIMIL POWER",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI008",
+      "description": "ASIENTO BMX",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI009",
+      "description": "ASIENTO GEL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI010",
+      "description": "ASIENTO TIPO GEL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI011",
+      "description": "FUNDA ASIENTO  GEL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASI012",
+      "description": "FUNDA ASIENTO DE ESPUMA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CAR001",
+      "description": "PORTA ALUMINIO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CAR002",
+      "description": "PORTA PLASTICO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CAR003",
+      "description": "PORTA PLASTICO MATTOK",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CAR004",
+      "description": "PORTA TORNASOLADO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CAR005",
+      "description": "TERMO ROARK 550",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CAR006",
+      "description": "TERMO ROARK 750",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CIN001",
+      "description": "CINTA AISLADORA COMUN",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CUB001",
+      "description": "CAMARA 10",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CUB002",
+      "description": "CAMARA 8,5",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CUB003",
+      "description": "CUBIERTA 8,5x2",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "CUB004",
+      "description": "CUBIERTA MACIZA 8,5",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "FRE001",
+      "description": "FRENO HIDRAULICO clark",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "FRE002",
+      "description": "KIT FRENO MECANICO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "FRE003",
+      "description": "MANIJA FRENO ALUMINIO COLORES",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER001",
+      "description": "CHISPERO ELECTRONICO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER002",
+      "description": "CORTADUCTO TOOPRE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER003",
+      "description": "DESARMACADENA TOOPRE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER004",
+      "description": "KIT DE ORING 50 PIEZAS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER005",
+      "description": "KIT DE PURGADO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER006",
+      "description": "KIT FRENO C/JERINGA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER007",
+      "description": "KIT HERRAMIENTAS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER008",
+      "description": "KIT LLAVE SACACUBIERTA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER009",
+      "description": "LLAVE ALLEN CON CORTA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER010",
+      "description": "LLAVE P/HORQUILLA TOOPRE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER011",
+      "description": "PATA BICI VAINA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER012",
+      "description": "TERRAJA ROJA x10",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND001",
+      "description": "BUFF",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND002",
+      "description": "CASCO ECO c/reg",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "IND003",
+      "description": "CASCO NIÑO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND004",
+      "description": "GORRA PLANA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND005",
+      "description": "GUANTE CORTO QUEPAE",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "IND006",
+      "description": "GUANTE NEOPRENE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND007",
+      "description": "GUANTE PRIMERA PIEL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND008",
+      "description": "GUANTE SPORT LYCRA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND009",
+      "description": "GUANTES 100%",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND010",
+      "description": "GUANTES 100% C/PROT",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND011",
+      "description": "GUANTES ECO CORTO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND012",
+      "description": "GUANTES FOX",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND013",
+      "description": "GUANTES GIANT CORTO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND014",
+      "description": "GUANTES GIANT LARGO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND015",
+      "description": "GUANTES IZUMI",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "IND016",
+      "description": "GUANTES SEVEN",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND017",
+      "description": "GUANTES SPECIALIZED LARGO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND018",
+      "description": "LLAVERO CINTA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "IND019",
+      "description": "MOCHILA CAMELBACK",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF001",
+      "description": "INFLADOR COMPRESOR PORTATIL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF002",
+      "description": "INFLADOR DE MANO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF003",
+      "description": "INFLADOR DE PIE GIYO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF004",
+      "description": "INFLADOR DE PIE GIYO c/medidor",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF005",
+      "description": "INFLADOR DOBLE ACCION",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "INF006",
+      "description": "INFLADOR DE PIE CON BOMBA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF007",
+      "description": "REP. MANGUERA INF. DE GOMA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF008",
+      "description": "REPUESTO MANGUERA INFLADOR",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF009",
+      "description": "REPUESTO PICO x10",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN001",
+      "description": "CORDON LENTE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN002",
+      "description": "ESTUCHE LENTE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN003",
+      "description": "FUNDA LENTE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN004",
+      "description": "LENTE OAKLEY PRO02",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN005",
+      "description": "LENTE 100% S3",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN006",
+      "description": "LENTE DE MARCA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN007",
+      "description": "LENTES BIKE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN008",
+      "description": "LENTES Oakley PRO 01",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN009",
+      "description": "LENTES ECO",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN010",
+      "description": "LENTES FOTOCROMATICO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LEN011",
+      "description": "LENTES OAKLEY AAA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ001",
+      "description": "LUZ  USB DEL +TRAS BLISTER",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ002",
+      "description": "BLISTER PILA AG4/A23",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ003",
+      "description": "LINTERNA S56",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ004",
+      "description": "LUZ 2X1",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ005",
+      "description": "LUZ 3028",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ006",
+      "description": "LUZ C/BOCINA PRO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ007",
+      "description": "LUZ C/GIRO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ008",
+      "description": "LUZ MINERO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ009",
+      "description": "LUZ MINERO 3 BANDAS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ010",
+      "description": "LUZ MINI MULTICOLOR",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ011",
+      "description": "LUZ MULTIFUNCION",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ012",
+      "description": "LUZ TRASERA REDONDA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ013",
+      "description": "LUZ USB DEL CON BOCINA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ014",
+      "description": "LUZ USB R/B 261",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ015",
+      "description": "LUZ USB RAPID",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ016",
+      "description": "LUZ USB ROJA 06",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ017",
+      "description": "LUZ V55 ECO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ018",
+      "description": "PILA 1130",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ019",
+      "description": "PILA 2016 BLISTER",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ020",
+      "description": "PILA 2025 BLISTER",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ021",
+      "description": "PILA 2032 BLISTER",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ022",
+      "description": "PILA AA x4",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ023",
+      "description": "PILA AAA x4",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ024",
+      "description": "PILA LR44 BLISTER",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PAR001",
+      "description": "CEMENTO VIPAL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PAR002",
+      "description": "KIT RED SUN  parche+soluc+palanca",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PAR003",
+      "description": "PARCHE TG 20",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PAR004",
+      "description": "PARCHE TG 30",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PAR005",
+      "description": "SOLUCION VIPAL X20ml",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PED001",
+      "description": "PEDAL PLATAFORMA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PED002",
+      "description": "PEDAL ALUMINIO RULEMANES",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "PED003",
+      "description": "PEDAL PLASTICO COLOR",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PED004",
+      "description": "PEDAL ALUMINIO ECO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PED005",
+      "description": "PEDAL ECO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ001",
+      "description": "PUÑO  ECO C/ARO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ002",
+      "description": "PUÑO C/APOYAPALM ALLEN",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ003",
+      "description": "PUÑO ECO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ004",
+      "description": "PUÑO ROARK",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ005",
+      "description": "PUÑO SILICONA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ006",
+      "description": "PUÑO STUNT 160MM",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ007",
+      "description": "PUÑO WKNS C/CIERRE ALLEN",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ008",
+      "description": "PUÑO WKNS CERRADO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ009",
+      "description": "CINTA RUTA RAGUSA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP001",
+      "description": "EXTENSOR CAMBIO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP002",
+      "description": "CABLE CAMBIO 12v scs",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP003",
+      "description": "CABLE PARA CAMBIO x20",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP004",
+      "description": "CABLE PARA FRENOx20",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP005",
+      "description": "DUCTO DE FRENO X10MTS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP006",
+      "description": "DISCO DE FRENO TORNASOLADO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP007",
+      "description": "ESPACIADORES",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP008",
+      "description": "FUNDA CAMBIO X20MTS",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP009",
+      "description": "FUNDA FRENO COLOR x10mts",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP010",
+      "description": "FUNDA X3",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP011",
+      "description": "FUSIBLE",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP012",
+      "description": "GRUPO CAMBIO 1X13",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP013",
+      "description": "GRUPO CAMBIO 21VEL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP014",
+      "description": "MANIJAS CAMBIO 21VEL",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP015",
+      "description": "MANIJAS RAPIFIRE 21V",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP016",
+      "description": "MANIJAS CAMBIO ECO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP017",
+      "description": "PALANCA MONOPLATO ANDES",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP018",
+      "description": "PALANCA MONOPLATO AWA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP019",
+      "description": "PASTILLA DE FRENO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP022",
+      "description": "PATA DE CAMBIO DE RUTA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP023",
+      "description": "PATA DE CAMBIO TY300",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP024",
+      "description": "PATA DE CAMBIO TZ",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP026",
+      "description": "RUEDA CAMBIO ALUM C/RUL  11T",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP027",
+      "description": "STEM TORNASOLADO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP028",
+      "description": "TOPE CABLE x200",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP029",
+      "description": "TOPE PLASTICO PARA FUNDA x100",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP030",
+      "description": "TORNILLO ALLEN PORTA/FRENO x50",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP032",
+      "description": "VALVULA TUBELES 40MM",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG001",
+      "description": "LINGA 120 GRUESA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG002",
+      "description": "LINGA 12x120",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG003",
+      "description": "LINGA CODIFICADA",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG004",
+      "description": "LINGA FLUOR",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG005",
+      "description": "LINGA MOTO 100",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG006",
+      "description": "LINGA MOTO 120",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG007",
+      "description": "LINGA MOTO 90",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG008",
+      "description": "RED 40x40",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "QQQ",
+      "description": "Solución TG",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "XXX",
+      "description": "Disco 160",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC017",
+      "description": "PATACLETA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "SEG009",
+      "description": "LINGA MOTO 120 PRO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "HER013",
+      "description": "PATA BICI A LA CAJA",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC016",
+      "description": "CINTA PROTECTORA DE CUADRO 80mm",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC018",
+      "description": "CINTA PROTECTORA DE CUADRO 50mm",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "INF010",
+      "description": "INFLADOR LUTA PRO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "ASIENTO SP",
+      "description": "ASIENTO SP",
+      "category": "Asi",
+      "photoUrl": "https://iumrerxlpiferhjurksf.supabase.co/storage/v1/object/public/product-photos/ASIENTO%20SP.jpg?v=1786625431911"
+    },
+    {
+      "code": "REP033",
+      "description": "STEM SUPERCORTO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ010",
+      "description": "CINTA REFLECTIVA PRO",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ",
+      "description": "PUÑO CONFORT",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ025",
+      "description": "PILA AAA x4",
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ026",
+      "description": "PILA LR44 BLISTER",
+      "photoUrl": ""
+    },
+    {
+      "code": "PAR017",
+      "description": "CEMENTO SOLUCION VIPAL 16G",
+      "photoUrl": ""
+    },
+    {
+      "code": "FRE0011",
+      "description": "FRENO HIDRAULICO ANDES",
+      "category": "",
+      "photoUrl": ""
+    },
+    {
+      "code": "REP035",
+      "description": "Tapa Valvula",
+      "category": "Rep",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "CIN011",
+      "description": "Cinta para tubelizar",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "PROMO",
+      "description": "Promo lentes x 5",
+      "category": "Lentes",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "IND021",
+      "description": "GUANTES SPORT GEL",
+      "category": "Indumentaria",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "REP038",
+      "description": "ROLDANA 13T COLOR",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "REP037",
+      "description": "ROLDANA 13T TORNASOLADA",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "IND025",
+      "description": "GUANTE GEL TALLE CHICO",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "LUZ030",
+      "description": "LUZ DOBLE LED",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "FRE0022",
+      "description": "Pin y oliva",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "REP039",
+      "description": "Cambio Acera",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "REP036",
+      "description": "VALVULA AUTO",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "REP0035",
+      "description": "TAPON ALUMINIO",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "PUÑ022",
+      "description": "PUÑO DOBLE ARO",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "IND020",
+      "description": "GORRA BORDADA",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "ACC019",
+      "description": "CUBRE MANIJA",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    },
+    {
+      "code": "INF0011",
+      "description": "INFLADOR LUTA",
+      "category": "",
+      "active": true,
+      "photoUrl": ""
+    }
+  ]
+}
