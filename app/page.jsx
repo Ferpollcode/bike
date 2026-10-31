@@ -155,6 +155,21 @@ const appMarkup = `
           </div>
         </div>
       </div>
+      <div class="panel" id="bulkPhotoPanel">
+        <h2>Carga masiva de fotos</h2>
+        <p class="muted">Seleccioná varias imágenes. Usá el código o el nombre del producto como nombre del archivo (por ejemplo, BIC010.jpg). Revisá las asociaciones antes de subir. Máximo 5 MB por foto. Se convierten automáticamente a WebP, con hasta 1200 px y calidad 80 %.</p>
+        <label class="file-button full">Seleccionar fotos<input id="bulkProductPhotos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple /></label>
+        <div id="bulkPhotoReview" class="hidden">
+          <label class="toggle-checkbox-label"><input id="bulkPhotoReplace" type="checkbox" /> Reemplazar fotos existentes</label>
+          <p id="bulkPhotoSummary" class="muted" role="status" aria-live="polite"></p>
+          <progress id="bulkPhotoProgress" class="full" value="0" max="1" aria-label="Progreso de carga"></progress>
+          <div id="bulkPhotoRows" class="bulk-photo-rows"></div>
+          <div class="inline-actions">
+            <button id="bulkPhotoClear" type="button">Limpiar selección</button>
+            <button id="bulkPhotoUpload" class="primary" type="button">Subir fotos pendientes</button>
+          </div>
+        </div>
+      </div>
       <div class="panel hidden" id="productEditPanel">
         <div class="section-title">
           <h2>Editar producto</h2>
@@ -179,6 +194,15 @@ const appMarkup = `
             <p class="muted field-help">Destildá esta opción cuando te quedes sin stock para ocultarlo temporalmente sin borrarlo.</p>
           </div>
           <label class="file-button">Subir foto<input id="editProductPhoto" type="file" accept="image/*" /></label>
+          <button id="openPhotoLibrary" type="button">Elegir foto subida</button>
+          <div id="photoLibrary" class="photo-library hidden">
+            <div class="section-title"><h3>Fotos subidas</h3><button id="closePhotoLibrary" type="button">Cerrar biblioteca</button></div>
+            <p class="muted">Elegí una imagen para este producto. Las fotos se conservan para reutilizarlas.</p>
+            <label>Buscar foto<input id="photoLibrarySearch" type="search" placeholder="Nombre de archivo, código o producto" /></label>
+            <button id="refreshPhotoLibrary" type="button">Actualizar fotos</button>
+            <p id="photoLibraryStatus" role="status" aria-live="polite"></p>
+            <div id="photoLibraryGrid" class="photo-library-grid"></div>
+          </div>
           <img id="productPhotoPreview" class="product-photo-preview hidden" alt="Vista previa de la foto" />
           <button class="primary full" type="submit">Guardar cambios</button>
         </form>

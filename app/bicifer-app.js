@@ -1,3 +1,4 @@
+import { optimizeProductPhoto } from "./product-photos";
 import { createClient } from "@supabase/supabase-js";
 import { Chart, BarController, BarElement, CategoryScale, LinearScale, Tooltip } from "chart.js";
 import { loadSession, saveSession, clearSession, tryLogin, hashPassword, isOwner, isCustomer } from "./auth";
@@ -386,18 +387,13 @@ function normalizeDesc(value) {
 }
 
 function productPhotoPath(code, fileName) {
-  const ext = (String(fileName || "").split(".").pop() || "jpg").toLowerCase();
-  return `${normalizeCode(code)}.${ext}`;
+  const name = String(fileName || "foto.webp").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9._-]+/g, "-").slice(-120);
+  const safeCode = normalizeCode(code).replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 60);
+  return `${crypto.randomUUID()}_${safeCode}_${name}`;
 }
 
-function productPhotoPathFromUrl(url) {
-  if (!url) return null;
-  const marker = `/object/public/${PRODUCT_PHOTOS_BUCKET}/`;
-  const idx = url.indexOf(marker);
-  if (idx < 0) return null;
-  const raw = url.slice(idx + marker.length).split(/[?#]/)[0];
-  return raw ? decodeURIComponent(raw) : null;
-}
+
 
 function parseProductsFromRows(rows) {
   const headerRowIndex = rows.findIndex((row) => {
@@ -1613,7 +1609,89 @@ function cancelProductImport() {
 
 const MAX_PRODUCT_PHOTO_BYTES = 5 * 1024 * 1024;
 
-async function uploadProductPhoto(code, file) {
+let bulkPhotos = [];
+let bulkPhotosUploading = false;
+
+function clearBulkPhotos() {
+  bulkPhotos.forEach((row) => URL.revokeObjectURL(row.preview));
+  bulkPhotos = [];
+  renderBulkPhotos();
+}
+
+function bulkPhotoIssue(row) {
+  if (row.error) return row.error;
+  if (!row.code) return "Elegí un producto";
+  const product = state.products.find((p) => normalizeCode(p.code) === row.code);
+  if (!product) return "El producto ya no existe";
+  if (bulkPhotos.some((other) => other !== row && other.code === row.code)) return "Hay más de una foto para este producto";
+  if (product.photoUrl && !$("#bulkPhotoReplace").checked) return "Ya tiene foto (habilitá reemplazar para continuar)";
+  return "";
+}
+
+function renderBulkPhotos() {
+  $("#bulkPhotoReview").classList.toggle("hidden", !bulkPhotos.length);
+  const options = [...state.products].sort((a, b) => a.description.localeCompare(b.description)).map((p) =>
+    `<option value="${escapeHtml(normalizeCode(p.code))}">${escapeHtml(p.code)} · ${escapeHtml(p.description)}</option>`).join("");
+  $("#bulkPhotoRows").innerHTML = bulkPhotos.map((row, index) => {
+    const issue = row.done ? "Foto subida" : (row.failure || bulkPhotoIssue(row) || "Lista para subir");
+    return `<div class="bulk-photo-row"><img src="${escapeHtml(row.preview)}" alt="" /><div><strong>${escapeHtml(row.file.name)}</strong><label>Producto<select data-bulk-photo="${index}" ${bulkPhotosUploading || row.done ? "disabled" : ""}><option value="">Seleccionar producto</option>${options}</select></label><span>${escapeHtml(issue)}</span></div></div>`;
+  }).join("");
+  bulkPhotos.forEach((row, index) => { $(`[data-bulk-photo="${index}"]`).value = row.code; });
+  const ready = bulkPhotos.filter((row) => !row.done && !bulkPhotoIssue(row)).length;
+  const done = bulkPhotos.filter((row) => row.done).length;
+  $("#bulkPhotoSummary").textContent = `${bulkPhotos.length} fotos · ${ready} pendientes listas · ${done} subidas`;
+  $("#bulkPhotoUpload").disabled = bulkPhotosUploading || !ready;
+  $("#bulkPhotoClear").disabled = bulkPhotosUploading;
+  $("#bulkProductPhotos").disabled = bulkPhotosUploading;
+  $("#bulkPhotoReplace").disabled = bulkPhotosUploading;
+}
+
+function selectBulkPhotos(files) {
+  clearBulkPhotos();
+  bulkPhotos = Array.from(files).map((file) => {
+    const name = file.name.replace(/\.[^.]+$/, "");
+    const byCode = state.products.filter((p) => normalizeCode(p.code) === normalizeCode(name));
+    const matches = byCode.length ? byCode : state.products.filter((p) => normalizeDesc(p.description) === normalizeDesc(name));
+    const valid = /\.(jpe?g|png|webp|gif|avif)$/i.test(file.name) && (!file.type || /^image\/(jpeg|png|webp|gif|avif)$/.test(file.type));
+    return { file, preview: URL.createObjectURL(file), code: matches.length === 1 ? normalizeCode(matches[0].code) : "", error: !valid ? "Formato no admitido" : file.size > MAX_PRODUCT_PHOTO_BYTES ? "Supera los 5 MB" : file.size === 0 ? "Archivo vacío" : "", done: false, failure: "" };
+  });
+  $("#bulkPhotoProgress").value = 0;
+  renderBulkPhotos();
+}
+
+async function uploadBulkPhotos() {
+  if (bulkPhotosUploading || !isOwner(session)) return;
+  if (!supabase) { alert("No se pudo conectar con el almacenamiento de fotos."); return; }
+  const pending = bulkPhotos.filter((row) => !row.done && !bulkPhotoIssue(row));
+  bulkPhotosUploading = true;
+  const progress = $("#bulkPhotoProgress");
+  progress.max = pending.length || 1;
+  progress.value = 0;
+  renderBulkPhotos();
+  try {
+    for (const row of pending) {
+      row.failure = "";
+      if (!bulkPhotoIssue(row)) {
+        const url = await uploadProductPhoto(row.code, row.file, true);
+        const product = state.products.find((p) => normalizeCode(p.code) === row.code);
+        if (url && product) {
+          product.photoUrl = url;
+          product.updatedAt = Date.now();
+          row.done = true;
+          saveState();
+        } else { row.failure = "No se pudo subir. Podés reintentar."; }
+      }
+      progress.value += 1;
+      renderBulkPhotos();
+    }
+  } finally {
+    bulkPhotosUploading = false;
+    renderBulkPhotos();
+    render();
+  }
+}
+
+async function uploadProductPhoto(code, file, quiet = false) {
   if (!supabase) {
     alert("No se pudo conectar con el almacenamiento de fotos.");
     return null;
@@ -1622,34 +1700,86 @@ async function uploadProductPhoto(code, file) {
     alert("La foto no puede pesar más de 5 MB.");
     return null;
   }
-  const path = productPhotoPath(code, file.name);
   try {
+    const optimized = await optimizeProductPhoto(file);
+    const path = productPhotoPath(code, optimized.name);
     const { error } = await supabase.storage
       .from(PRODUCT_PHOTOS_BUCKET)
-      .upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" });
+      .upload(path, optimized, { upsert: false, contentType: "image/webp" });
     if (error) {
       console.warn("No se pudo subir la foto.", error);
-      alert("No se pudo subir la foto. Probá de nuevo.");
+      if (!quiet) alert("No se pudo subir la foto. Probá de nuevo.");
       return null;
     }
     const { data } = supabase.storage.from(PRODUCT_PHOTOS_BUCKET).getPublicUrl(path);
     return data?.publicUrl ? `${data.publicUrl}?v=${Date.now()}` : null;
   } catch (error) {
     console.warn("No se pudo subir la foto.", error);
-    alert("No se pudo subir la foto. Probá de nuevo.");
+    if (!quiet) alert("No se pudo subir la foto. Probá de nuevo.");
     return null;
   }
 }
 
-async function deleteProductPhoto(photoUrl) {
-  if (!supabase || !photoUrl) return;
-  const path = productPhotoPathFromUrl(photoUrl);
-  if (!path) return;
+let photoLibraryItems = [];
+let photoLibraryLoading = false;
+let photoLibraryError = "";
+
+function renderPhotoLibrary() {
+  const term = normalizeDesc($("#photoLibrarySearch").value);
+  const items = photoLibraryItems.filter((item) => normalizeDesc(item.label).includes(term));
+  $("#photoLibraryStatus").textContent = photoLibraryLoading ? "Cargando fotos..." : photoLibraryError || `${items.length} fotos disponibles`;
+  $("#refreshPhotoLibrary").disabled = photoLibraryLoading;
+  $("#photoLibraryGrid").innerHTML = items.map((item) =>
+    `<button type="button" class="photo-library-item" data-library-photo="${escapeHtml(item.path)}"><img loading="lazy" src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}" /><span>${escapeHtml(item.label)}</span></button>`
+  ).join("");
+}
+
+async function loadPhotoLibrary() {
+  if (!isOwner(session) || photoLibraryLoading) return;
+  photoLibraryLoading = true;
+  photoLibraryError = "";
+  photoLibraryItems = [];
+  renderPhotoLibrary();
   try {
-    await supabase.storage.from(PRODUCT_PHOTOS_BUCKET).remove([path]);
+    if (!supabase) throw new Error("Sin almacenamiento");
+    const files = [];
+    for (let offset = 0; ; offset += 100) {
+      const { data, error } = await supabase.storage.from(PRODUCT_PHOTOS_BUCKET)
+        .list("", { limit: 100, offset, sortBy: { column: "name", order: "asc" } });
+      if (error) throw error;
+      files.push(...(data || []));
+      if (!data || data.length < 100) break;
+    }
+    photoLibraryItems = files.filter((file) => file.id && /\.(webp|jpe?g|png|gif|avif)$/i.test(file.name)).map((file) => {
+      const { data } = supabase.storage.from(PRODUCT_PHOTOS_BUCKET).getPublicUrl(file.name);
+      const url = `${data.publicUrl}?v=${encodeURIComponent(file.updated_at || "1")}`;
+      const assigned = state.products.filter((product) => product.photoUrl?.split("?")[0] === data.publicUrl)
+        .map((product) => `${product.code} ${product.description}`);
+      const name = file.name.replace(/^[0-9a-f-]{36}_/i, "");
+      return { path: file.name, url, label: [name, ...assigned].join(" - ") };
+    });
   } catch (error) {
-    console.warn("No se pudo borrar la foto anterior.", error);
+    console.warn("No se pudo cargar la biblioteca de fotos.", error);
+    photoLibraryError = "No se pudieron cargar las fotos. Intentá actualizar nuevamente.";
+  } finally {
+    photoLibraryLoading = false;
+    renderPhotoLibrary();
   }
+}
+
+function assignProductPhoto(url) {
+  if (!isOwner(session)) return;
+  if (!editingProductCode) {
+    pendingNewProductPhotoUrl = url;
+  } else {
+    const product = state.products.find((p) => normalizeCode(p.code) === normalizeCode(editingProductCode));
+    if (!product) return;
+    product.photoUrl = url;
+    product.updatedAt = Date.now();
+    saveState();
+    render();
+  }
+  renderProductPhotoPreview(url);
 }
 
 function renderProductPhotoPreview(url) {
@@ -1665,6 +1795,7 @@ function renderProductPhotoPreview(url) {
 }
 
 function openNewProductForm() {
+  $("#photoLibrary").classList.add("hidden");
   editingProductCode = null;
   pendingNewProductPhotoUrl = null;
   $("#productEditForm").reset();
@@ -1677,6 +1808,7 @@ function openNewProductForm() {
 }
 
 function loadProductForEdit(code) {
+  $("#photoLibrary").classList.add("hidden");
   const product = state.products.find((p) => normalizeCode(p.code) === normalizeCode(code));
   if (!product) return;
   editingProductCode = product.code;
@@ -1780,7 +1912,6 @@ function deleteProduct(code) {
   if (!confirm(`¿Borrar "${product.description}"?`)) return;
   state.products = state.products.filter((p) => normalizeCode(p.code) !== normalizeCode(code));
   markDeleted("products", normalizeCode(code));
-  deleteProductPhoto(product.photoUrl);
   sanitizeCartAgainstProducts(state.products);
   if (editingProductCode && normalizeCode(editingProductCode) === normalizeCode(code)) {
     editingProductCode = null;
@@ -1817,6 +1948,35 @@ function exportData() {
 }
 
 function bindEvents() {
+  on("#openPhotoLibrary", "click", () => {
+    $("#photoLibrary").classList.remove("hidden");
+    $("#photoLibrarySearch").value = "";
+    loadPhotoLibrary();
+  });
+  on("#closePhotoLibrary", "click", () => $("#photoLibrary").classList.add("hidden"));
+  on("#refreshPhotoLibrary", "click", loadPhotoLibrary);
+  on("#photoLibrarySearch", "input", renderPhotoLibrary);
+  on("#photoLibraryGrid", "click", (event) => {
+    const button = event.target.closest("[data-library-photo]");
+    const item = photoLibraryItems.find((photo) => photo.path === button?.dataset.libraryPhoto);
+    if (!item) return;
+    assignProductPhoto(item.url);
+    $("#photoLibrary").classList.add("hidden");
+  });
+  on("#bulkProductPhotos", "change", (event) => {
+    selectBulkPhotos(event.target.files);
+    event.target.value = "";
+  });
+  on("#bulkPhotoRows", "change", (event) => {
+    const index = event.target.dataset.bulkPhoto;
+    if (index === undefined || bulkPhotosUploading) return;
+    bulkPhotos[Number(index)].code = event.target.value;
+    bulkPhotos[Number(index)].failure = "";
+    renderBulkPhotos();
+  });
+  on("#bulkPhotoReplace", "change", renderBulkPhotos);
+  on("#bulkPhotoClear", "click", clearBulkPhotos);
+  on("#bulkPhotoUpload", "click", uploadBulkPhotos);
   $$(".tab").forEach((tab) => tab.addEventListener("click", () => switchView(tab.dataset.view)));
   if ($("#moduleMenuButton")) {
     $("#moduleMenuButton").addEventListener("click", () => {
@@ -2359,9 +2519,9 @@ function renderAnalytics() {
   const barCuenta = document.getElementById("barCuenta");
   const barCuentaLabel = document.getElementById("barCuentaLabel");
   if (barContado) barContado.style.width = `${a.pctContado.toFixed(1)}%`;
-  if (barContadoLabel) barContadoLabel.textContent = `${Math.round(a.pctContado)}% · ${money(a.contadoTotal)}`;
+  if (barContadoLabel) barContadoLabel.textContent = `${Math.round(a.pctContado)}% ? ${money(a.contadoTotal)}`;
   if (barCuenta) barCuenta.style.width = `${a.pctCuenta.toFixed(1)}%`;
-  if (barCuentaLabel) barCuentaLabel.textContent = `${Math.round(a.pctCuenta)}% · ${money(a.cuentaTotal)}`;
+  if (barCuentaLabel) barCuentaLabel.textContent = `${Math.round(a.pctCuenta)}% ? ${money(a.cuentaTotal)}`;
 
   const chartTitle = document.getElementById("chartTitle");
   if (chartTitle) chartTitle.textContent = a.useMonths ? "Ventas por mes" : "Ventas por día";
