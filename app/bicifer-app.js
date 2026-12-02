@@ -31,7 +31,8 @@ const defaultState = {
   receipts: [],
   carts: {},
   ledger: [],
-  deletedIds: { customers: [], products: [], receipts: [], ledger: [] }
+  deletedIds: { customers: [], products: [], receipts: [], ledger: [] },
+  productCodeChanges: {}
 };
 
 let state = structuredClone(defaultState);
@@ -42,6 +43,7 @@ let supabase = null;
 let initialized = false;
 let saveTimer = null;
 let syncInProgress = false;
+let saveRevision = 0;
 let pendingProductImport = null;
 let analyticsChart = null;
 let analyticsPeriod = "mes";
@@ -140,6 +142,28 @@ function mergeStates(local, remote) {
     ledger: unionIds(local.deletedIds?.ledger, remote.deletedIds?.ledger)
   };
 
+  const productCodeChanges = Object.fromEntries(
+    unionIds(Object.keys(local.productCodeChanges || {}), Object.keys(remote.productCodeChanges || {}))
+      .map((code) => {
+        const localChange = local.productCodeChanges?.[code];
+        const remoteChange = remote.productCodeChanges?.[code];
+        const localIsNewer = localChange && remoteChange && (
+          localChange.at > remoteChange.at ||
+          (localChange.at === remoteChange.at && localChange.deleted)
+        );
+        const change = !remoteChange || localIsNewer
+          ? localChange
+          : remoteChange;
+        return [code, change];
+      })
+  );
+  const deletedProductCodes = new Set(deletedIds.products);
+  for (const [code, change] of Object.entries(productCodeChanges)) {
+    if (change.deleted) deletedProductCodes.add(code);
+    else deletedProductCodes.delete(code);
+  }
+  deletedIds.products = [...deletedProductCodes];
+
   const customers = mergeById(local.customers, remote.customers, "id")
     .filter((c) => !deletedIds.customers.includes(c.id));
   const products = mergeById(local.products, remote.products, "code")
@@ -160,18 +184,29 @@ function mergeStates(local, remote) {
     receipts,
     ledger,
     carts: { ...remote.carts, ...local.carts },
-    deletedIds
+    deletedIds,
+    productCodeChanges
   };
 }
 
 function markDeleted(collection, id) {
+  if (collection === "products") recordProductCodeChange(id, true);
   if (!state.deletedIds[collection].includes(id)) {
     state.deletedIds[collection].push(id);
   }
 }
 
 function unmarkDeleted(collection, id) {
+  if (collection === "products") recordProductCodeChange(id, false);
   state.deletedIds[collection] = state.deletedIds[collection].filter((existing) => existing !== id);
+}
+
+function recordProductCodeChange(code, deleted) {
+  const previous = Object.hasOwn(state.productCodeChanges, code) ? state.productCodeChanges[code] : null;
+  state.productCodeChanges = {
+    ...state.productCodeChanges,
+    [code]: { at: Math.max(Date.now(), (previous?.at || 0) + 1), deleted }
+  };
 }
 
 async function fetchRemoteState() {
@@ -220,7 +255,6 @@ async function saveStateToSupabase(nextState) {
       console.warn("No se pudo guardar en Supabase.", error);
       return false;
     }
-    setPendingSync(false);
     return true;
   } catch (error) {
     console.warn("No se pudo guardar en Supabase.", error);
@@ -239,8 +273,14 @@ async function flushPendingSync() {
     if (!ok) return;
 
     const merged = mergeStates(state, remote);
+    const revision = saveRevision;
     const synced = await saveStateToSupabase(merged);
     if (synced) {
+      if (revision !== saveRevision) {
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(flushPendingSync, 250);
+        return;
+      }
       state = merged;
       saveLocalState(state);
       setPendingSync(false);
@@ -258,7 +298,7 @@ async function flushPendingSync() {
 async function pullRemoteAndMerge() {
   if (!supabase || syncInProgress || hasPendingSync()) return;
   const { data: remote, ok } = await fetchRemoteState();
-  if (!ok || !remote) return;
+  if (!ok || !remote || syncInProgress || hasPendingSync()) return;
 
   const merged = mergeStates(state, remote);
   if (JSON.stringify(merged) === JSON.stringify(state)) return;
@@ -276,7 +316,7 @@ function subscribeToRemoteChanges() {
       { event: "UPDATE", schema: "public", table: SUPABASE_TABLE, filter: `id=eq.${SUPABASE_ROW_ID}` },
       (payload) => {
         const remote = payload.new?.data;
-        if (!remote) return;
+        if (!remote || hasPendingSync()) return;
         const merged = mergeStates(state, remote);
         if (JSON.stringify(merged) === JSON.stringify(state)) return;
         state = merged;
@@ -288,6 +328,7 @@ function subscribeToRemoteChanges() {
 }
 
 function saveState() {
+  saveRevision += 1;
   saveLocalState(state);
   setPendingSync(true);
   window.clearTimeout(saveTimer);
@@ -1848,11 +1889,12 @@ function saveProductEdit(event) {
   const newActive = $("#editProductActive") ? $("#editProductActive").checked : true;
 
   if (!editingProductCode) {
-    if (state.products.some((p) => normalizeCode(p.code) === newCode)) {
+    const existingIndex = state.products.findIndex((p) => normalizeCode(p.code) === newCode);
+    if (existingIndex >= 0 && state.products[existingIndex].active !== false) {
       alert(`Ya existe un producto con el codigo ${newCode}.`);
       return;
     }
-    state.products.push({
+    const product = {
       code: newCode,
       description: newDesc,
       price: newPrice,
@@ -1861,9 +1903,17 @@ function saveProductEdit(event) {
       active: newActive,
       photoUrl: pendingNewProductPhotoUrl,
       updatedAt: Date.now()
-    });
+    };
+    if (existingIndex < 0) state.products.push(product);
+    else state.products[existingIndex] = product;
     pendingNewProductPhotoUrl = null;
     unmarkDeleted("products", newCode);
+    $("#productSearch").value = "";
+    productStatusFilter = "all";
+    $$(".product-filter-btn").forEach((button) => {
+      button.classList.toggle("active", button.dataset.productFilter === "all");
+    });
+    sanitizeCartAgainstProducts(state.products);
     $("#productEditPanel").classList.add("hidden");
     saveState();
     render();
@@ -1887,7 +1937,10 @@ function saveProductEdit(event) {
     active: newActive,
     updatedAt: Date.now()
   };
-  unmarkDeleted("products", newCode);
+  if (codeChanged) {
+    markDeleted("products", normalizeCode(editingProductCode));
+    unmarkDeleted("products", newCode);
+  }
   sanitizeCartAgainstProducts(state.products);
   editingProductCode = null;
   $("#productEditPanel").classList.add("hidden");
